@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a6d8acc60bc8c99bc9c6f8228ea8d0b7949ed14fbe26a59e878e32e7ce847bd3 -->
+<!-- phil-dev source-sha256=833e9bf394193e1dd6bfdb095ccb7d3338364022ab1e61c0f964d1d16b556360 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -9,7 +9,22 @@ Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachang
 
 ## Non publié
 
-La prochaine version est la 0.2.0-alpha.
+La prochaine version est la 0.2.1-alpha.
+
+### Modifié
+
+- `symfony/translation` est exigé, et non plus suggéré : son `LocaleSwitcher`, dont les filtres d'adresse suivent la
+  locale quand on ne leur en donne aucune, est toujours là pour rendre sa locale à la page après une sous-requête. La
+  locale par défaut de PHP ne sert plus qu'à une application qui désactive le traducteur.
+
+### Corrigé
+
+- Les filtres `address`, `address_lines` et `address_label` et la fonction `country_name` sans locale écrivent dans la
+  locale courante du `LocaleSwitcher` de Symfony, et dans la locale par défaut de PHP seulement sans lui : une
+  sous-requête dans une autre langue, qui laisse derrière elle la locale par défaut de PHP, ne change plus la langue du
+  reste de la page.
+
+## 0.2.0-alpha - 2026-12-01
 
 ### Ajouté
 
@@ -29,8 +44,8 @@ La prochaine version est la 0.2.0-alpha.
 - Les tests Node résolvent `@hotwired/stimulus` vers leur substitut par un hook synchrone donné à
   `module.registerHooks()`, sur le fil de chargement, au lieu de `module.register()`, que Node marque obsolète
   (DEP0205).
-- Exige la dernière mineure de chaque dépendance (`symfony/translation-contracts` 3.8), and of each development
-  requirement (`doctrine/orm` 3.8, `doctrine/dbal` 4.6, `doctrine/doctrine-bundle` 3.4, `twig/twig` 3.31).
+- Exige la dernière mineure de chaque dépendance (`symfony/translation-contracts` 3.8), et de chaque prérequis de
+  développement (`doctrine/orm` 3.8, `doctrine/dbal` 4.6, `doctrine/doctrine-bundle` 3.4, `twig/twig` 3.31).
 
 ## 0.1.0-alpha - 2026-11-11
 
