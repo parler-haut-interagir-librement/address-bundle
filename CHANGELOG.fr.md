@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a79880cb5155797f8f6ef4cf73387488316b3ca547b7272925d8c9f9a4c1191a -->
+<!-- phil-dev source-sha256=6dc019390749710dbb44bdb7f1036ff742e7b0e4930b03539de76e843f704742 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `phil/address-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.5-alpha - 2026-12-22
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.2.4-alpha - 2026-12-18
 
